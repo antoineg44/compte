@@ -5,8 +5,10 @@ declare(strict_types=1);
 $isHttps = isset($_SERVER['HTTPS'])
     && $_SERVER['HTTPS'] !== 'off';
 
+require_once dirname(__DIR__) . '/config/session.php';
+
 session_set_cookie_params([
-    'lifetime' => 0,
+    'lifetime' => SESSION_DUREE,
     'path' => '/',
     'secure' => $isHttps,
     'httponly' => true,
