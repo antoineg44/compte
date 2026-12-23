@@ -139,6 +139,7 @@ function libelleActivite(string $action): string
     return match ($action) {
         'connexion_reussie' => 'Connexion réussie',
         'connexion_echouee' => 'Connexion échouée',
+        'connexion_service' => 'Connexion au service',
         'utilisateur_modifie' => 'Utilisateur modifié',
         'utilisateur_supprime' => 'Utilisateur supprimé',
         'role_modifie' => 'Rôle modifié',
@@ -823,6 +824,7 @@ function libelleActivite(string $action): string
                                 <?php endif; ?>
 
                                 <?php                                $details = $activite['details'] ?? null;
+                                $serviceJournal = null;
                                 if (is_string($details) && $details !== ''):
                                 ?>
 
@@ -834,7 +836,15 @@ function libelleActivite(string $action): string
                                         true
                                     );
                                     if (is_array($detailsJson)) {
-                                        unset($detailsJson['_client']);
+                                        $serviceJournal = is_string(
+                                            $detailsJson['_service'] ?? null
+                                        )
+                                            ? $detailsJson['_service']
+                                            : null;
+                                        unset(
+                                            $detailsJson['_client'],
+                                            $detailsJson['_service']
+                                        );
                                     }
                                     ?>
                                     <?php if (is_array($detailsJson)): ?>
@@ -851,6 +861,11 @@ function libelleActivite(string $action): string
 
                                     <?php endif; ?>
 
+                                <?php endif; ?>
+
+                                <?php if ($serviceJournal !== null): ?>
+                                    <br>
+                                    Service : <?= e($serviceJournal) ?>
                                 <?php endif; ?>
 
                             </div>
