@@ -233,15 +233,9 @@ $requete = $pdo->prepare( 'SELECT id, identifiant, email FROM utilisateurs WHERE
 
 <body>
 
-<header> <strong>Administration</strong>
-
-<nav>
-    <a href="index.php">Tableau de bord</a>
-    <a href="utilisateurs.php">Utilisateurs</a>
-    <a href="../index.php">Mon espace</a>
-</nav>
-
-
+<header>
+    <strong>Administration</strong>
+    <?php require __DIR__ . '/_navigation.php'; ?>
 </header>
 
 <main>
