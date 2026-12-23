@@ -482,11 +482,7 @@ if ($utilisateurId !== null) {
 
 <main>
 
-    <nav class="navigation">
-        <a href="index.php">Tableau de bord</a>
-        <a href="utilisateurs.php">Utilisateurs</a>
-        <a href="services.php">Services</a>
-    </nav>
+    <?php require __DIR__ . '/_navigation.php'; ?>
 
     <h1>Gestion des accès aux services</h1>
 
