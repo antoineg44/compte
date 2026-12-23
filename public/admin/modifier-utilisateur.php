@@ -292,10 +292,28 @@ ale=1.0">
             color: #6b7280;
             font-size: 14px;
         }
+
+        .navigation {
+            display: flex;
+            flex-wrap: wrap;v
+            gap: 15px;
+            margin-bottom: 24px;
+        }
+
+        .navigation a {
+            color: #315bea;
+            text-decoration: none;
+        }
+
+        .navigation a[aria-current="page"] {
+            font-weight: 700;
+        }
     </style>
 </head>
 
 <body>
+
+<?php require __DIR__ . '/_navigation.php'; ?>
 
 <main>
 
