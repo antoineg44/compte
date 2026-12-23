@@ -17,6 +17,53 @@ function enregistrerActivite(
 ): void {
     try {
         $ip = $_SERVER['REMOTE_ADDR'] ?? null;
+        $agentUtilisateur = strtolower(
+            (string) ($_SERVER['HTTP_USER_AGENT'] ?? '')
+        );
+
+        $navigateur = match (true) {
+            preg_match('/(?:edg|edga|edgios)\//', $agentUtilisateur) === 1
+                => 'Microsoft Edge',
+            preg_match('/(?:opr|opera)\//', $agentUtilisateur) === 1
+                => 'Opera',
+            preg_match('/samsungbrowser\//', $agentUtilisateur) === 1
+                => 'Samsung Internet',
+            preg_match('/(?:firefox|fxios)\//', $agentUtilisateur) === 1
+                => 'Firefox',
+            preg_match('/(?:chrome|crios)\//', $agentUtilisateur) === 1
+                => 'Google Chrome',
+            preg_match('/safari\//', $agentUtilisateur) === 1
+                => 'Safari',
+            preg_match('/(?:msie |trident\/)/', $agentUtilisateur) === 1
+                => 'Internet Explorer',
+            default => 'Inconnu',
+        };
+
+        $appareil = match (true) {
+            str_contains($agentUtilisateur, 'ipad'),
+            str_contains($agentUtilisateur, 'tablet'),
+            (
+                str_contains($agentUtilisateur, 'android')
+                && !str_contains($agentUtilisateur, 'mobile')
+            ),
+            (
+                str_contains($agentUtilisateur, 'macintosh')
+                && str_contains($agentUtilisateur, 'mobile/')
+            ) => 'Tablette',
+            str_contains($agentUtilisateur, 'mobile'),
+            str_contains($agentUtilisateur, 'iphone'),
+            str_contains($agentUtilisateur, 'ipod'),
+            str_contains($agentUtilisateur, 'windows phone'),
+            str_contains($agentUtilisateur, 'android') => 'Téléphone',
+            preg_match('/(?:windows|macintosh|mac os|x11|linux)/', $agentUtilisateur) === 1
+                => 'Ordinateur',
+            default => 'Inconnu',
+        };
+
+        $details['_client'] = [
+            'navigateur' => $navigateur,
+            'appareil' => $appareil,
+        ];
 
         $requete = $pdo->prepare(
             'INSERT INTO journal_activite
