@@ -628,11 +628,7 @@ ale=1.0">
 <header>
     <strong>Administration</strong>
 
-    <nav class="navigation">
-        <a href="index.php">Tableau de bord</a>
-        <a href="utilisateurs.php">Utilisateurs</a>
-        <a href="../index.php">Mon espace</a>
-    </nav>
+    <?php require __DIR__ . '/_navigation.php'; ?>
 </header>
 
 <main>
