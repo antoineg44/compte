@@ -160,6 +160,22 @@ if (empty($_SESSION['csrf_token'])) {
             box-shadow: 0 10px 35px rgba(0, 0, 0, .06);
         }
 
+        .navigation {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 24px;
+        }
+
+        .navigation a {
+            color: #315bea;
+            text-decoration: none;
+        }
+
+        .navigation a[aria-current="page"] {
+            font-weight: 700;
+        }
+
         h1 {
             margin-top: 0;
             color: #315bea;
@@ -242,6 +258,8 @@ if (empty($_SESSION['csrf_token'])) {
 <body>
 
     <main class="conteneur">
+
+        <?php require __DIR__ . '/_navigation.php'; ?>
 
         <h1>Diagnostic de l'envoi des e-mails</h1>
 
