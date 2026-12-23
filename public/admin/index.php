@@ -537,24 +537,7 @@ function libelleActivite(string $action): string
         Administration
     </a>
 
-    <nav class="navigation" aria-label="Navigation principale">
-
-        <a href="index.php">
-            Tableau de bord
-        </a>
-
-        <a href="utilisateurs.php">
-            Utilisateurs
-        </a>
-
-        <a href="../index.php">
-            Mon espace
-        </a>
-<a href="services.php">Gestion des services</a>
-
-<a href="acces-services.php">Gestion des accès</a>
-
-    </nav>
+    <?php require __DIR__ . '/_navigation.php'; ?>
 
 </header>
 
@@ -793,6 +776,13 @@ function libelleActivite(string $action): string
                     Les huit dernières opérations enregistrées.
                 </p>
             </div>
+
+            <a
+                class="bouton bouton-secondaire"
+                href="activity.php"
+            >
+                Voir tout l'historique
+            </a>
 
         </div>
 
