@@ -74,6 +74,7 @@ function libelleActivitePage(string $action): string
     return match ($action) {
         'connexion_reussie' => 'Connexion réussie',
         'connexion_echouee' => 'Connexion échouée',
+        'connexion_service' => 'Connexion au service',
         'utilisateur_modifie' => 'Utilisateur modifié',
         'utilisateur_supprime' => 'Utilisateur supprimé',
         'role_modifie' => 'Rôle modifié',
@@ -359,6 +360,7 @@ function libelleActivitePage(string $action): string
                                 <th>Date</th>
                                 <th>Utilisateur</th>
                                 <th>Activité</th>
+                                <th>Service</th>
                                 <th>Adresse IP</th>
                                 <th>Système d’exploitation</th>
                                 <th>Navigateur</th>
@@ -378,9 +380,16 @@ function libelleActivitePage(string $action): string
                                     && is_array($detailsJson['_client'] ?? null)
                                     ? $detailsJson['_client']
                                     : [];
+                                $service = is_array($detailsJson)
+                                    && is_string($detailsJson['_service'] ?? null)
+                                    ? $detailsJson['_service']
+                                    : null;
 
                                 if (is_array($detailsJson)) {
-                                    unset($detailsJson['_client']);
+                                    unset(
+                                        $detailsJson['_client'],
+                                        $detailsJson['_service']
+                                    );
                                     $detailsAffiches = $detailsJson === []
                                         ? ''
                                         : (json_encode(
@@ -411,6 +420,7 @@ function libelleActivitePage(string $action): string
                                         <?php endif; ?>
                                     </td>
                                     <td><?= e(libelleActivitePage((string) $activite['action'])) ?></td>
+                                    <td><?= e($service ?? '—') ?></td>
                                     <td>
                                         <?= e((string) ($activite['adresse_ip'] ?? 'Adresse inconnue')) ?>
                                     </td>
