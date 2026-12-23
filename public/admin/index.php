@@ -833,6 +833,9 @@ function libelleActivite(string $action): string
                                         $details,
                                         true
                                     );
+                                    if (is_array($detailsJson)) {
+                                        unset($detailsJson['_client']);
+                                    }
                                     ?>
                                     <?php if (is_array($detailsJson)): ?>
 
