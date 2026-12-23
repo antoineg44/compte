@@ -403,11 +403,7 @@ ale=1.0">
 <body>
 <main>
 
-    <nav class="navigation">
-        <a href="index.php">Tableau de bord</a>
-        <a href="utilisateurs.php">Utilisateurs</a>
-        <a href="acces-services.php">Droits d'accès</a>
-    </nav>
+    <?php require __DIR__ . '/_navigation.php'; ?>
 
     <h1>Gestion des services</h1>
 
