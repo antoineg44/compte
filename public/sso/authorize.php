@@ -7,12 +7,12 @@ session_set_cookie_params(['lifetime' => SESSION_DUREE, 'path' => '/', 'secure' 
 session_start();
 require_once dirname(__DIR__, 2) . '/config/database.php';
 require_once dirname(__DIR__, 2) . '/config/services.php';
+require_once dirname(__DIR__, 2) . '/config/activity.php';
 const SSO_CLIENTS = [
   'video' => ['redirect_uri' => 'https://video.partitions.ovh/sso/callback.php', 'service' => 'video', 'label' => 'vidéo',], 
   'music' => ['redirect_uri' => 'https://musiques.partitions.ovh/php/sso/callback.php', 'service' => 'music', 'label' => 'musique',], 
   'partitions' => ['redirect_uri' => 'https://app.partitions.ovh/sso/callback.php', 'service' => 'partitions', 'label' => 'partitions',], 
   'editeur' => ['redirect_uri' => 'https://editeur.partitions.ovh/sso/callback.php', 'service' => 'editeur', 'label' => 'editeur',], 
-  'invitation' => ['redirect_uri' => 'https://invitation.partitions.ovh/sso/callback.php', 'service' => 'invitation', 'label' => 'invitation',], 
   'photo' => ['redirect_uri' => 'https://photo.partitions.ovh/sso/callback.php', 'service' => 'photo', 'label' => 'photo',],];
 function ssoErreur(int $code, string $message): never
 {
@@ -86,7 +86,14 @@ try { // Vérifier que le compte existe toujours.
   $code = ssoBase64Url(random_bytes(32));
   $codeHash = hash('sha256', $code);
   $requete = $pdo->prepare('INSERT INTO sso_codes ( code_hash, utilisateur_id, client_id, code_challenge, date_expiration ) VALUES ( :code_hash, :utilisateur_id, :client_id, :code_challenge, DATE_ADD(NOW(), INTERVAL 2 MINUTE) )');
-  $requete->execute(['code_hash' => $codeHash, 'utilisateur_id' => $utilisateurId, 'client_id' => $clientId, 'code_challenge' => $parametres['code_challenge'],]); // Supprimer la demande SSO en attente. 
+  $requete->execute(['code_hash' => $codeHash, 'utilisateur_id' => $utilisateurId, 'client_id' => $clientId, 'code_challenge' => $parametres['code_challenge'],]);
+  enregistrerActivite(
+    $pdo,
+    'connexion_service',
+    $utilisateurId,
+    ['_service' => $client['label']]
+  );
+  // Supprimer la demande SSO en attente.
   unset($_SESSION['sso_pending']); // ================================================= // REDIRECTION VERS LE SERVICE // ================================================= 
   $urlRetour = $client['redirect_uri'] . '?' . http_build_query(['code' => $code, 'state' => $parametres['state'],], '', '&', PHP_QUERY_RFC3986);
   header('Cache-Control: no-store');
