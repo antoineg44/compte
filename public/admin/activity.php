@@ -360,8 +360,11 @@ function libelleActivitePage(string $action): string
                                 <th>Utilisateur</th>
                                 <th>Activité</th>
                                 <th>Adresse IP</th>
+                                <th>Système d’exploitation</th>
                                 <th>Navigateur</th>
+                                <th>Langue</th>
                                 <th>Appareil</th>
+                                <th>Modèle</th>
                                 <th>Détails</th>
                             </tr>
                         </thead>
@@ -412,10 +415,26 @@ function libelleActivitePage(string $action): string
                                         <?= e((string) ($activite['adresse_ip'] ?? 'Adresse inconnue')) ?>
                                     </td>
                                     <td>
-                                        <?= e((string) ($client['navigateur'] ?? 'Non enregistré')) ?>
+                                        <?= e((string) ($client['systeme'] ?? 'Non enregistré')) ?>
+                                    </td>
+                                    <td>
+                                        <?php if (isset($client['navigateur'])): ?>
+                                            <?= e((string) $client['navigateur']) ?>
+                                            <?php if (($client['version_navigateur'] ?? '') !== 'Inconnue'): ?>
+                                                <?= e(' ' . (string) $client['version_navigateur']) ?>
+                                            <?php endif; ?>
+                                        <?php else: ?>
+                                            Non enregistré
+                                        <?php endif; ?>
+                                    </td>
+                                    <td>
+                                        <?= e((string) ($client['langue'] ?? 'Non enregistré')) ?>
                                     </td>
                                     <td>
                                         <?= e((string) ($client['appareil'] ?? 'Non enregistré')) ?>
+                                    </td>
+                                    <td>
+                                        <?= e((string) ($client['modele'] ?? 'Non enregistré')) ?>
                                     </td>
                                     <td class="details">
                                         <?php if ($detailsAffiches !== ''): ?>
