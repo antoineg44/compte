@@ -15,6 +15,7 @@ const SSO_CLIENTS = [
   'editeur' => ['redirect_uri' => 'https://editeur.partitions.ovh/sso/callback.php', 'service' => 'editeur', 'label' => 'editeur',],
   'invitation' => ['redirect_uri' => 'https://invitation.partitions.ovh/sso/callback.php', 'service' => 'invitation', 'label' => 'invitation',],
   'recette' => ['redirect_uri' => 'https://recette.partitions.ovh/sso/callback.php', 'service' => 'recette', 'label' => 'recette',],
+  'meteo' => ['redirect_uri' => 'https://meteo.partitions.ovh/sso/callback.php', 'service' => 'meteo', 'label' => 'meteo',],
   'photo' => ['redirect_uri' => 'https://photo.partitions.ovh/sso/callback.php', 'service' => 'photo', 'label' => 'photo',],];
 function ssoErreur(int $code, string $message): never
 {
