@@ -5,10 +5,7 @@ declare(strict_types=1); // ============================================= // CON
 $destinataire = 'antoine.godet@outlook.fr'; // Protection : à modifier avec une clé personnelle. 
 $cleAcces = 'M8pK92xT4vN7qR5wL3zB6cF1:';
 // ============================================= // INITIALISATION // ============================================= 
-$isHttps = isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off';
 require_once dirname(__DIR__, 2) . '/config/session.php';
-session_set_cookie_params(['lifetime' => SESSION_DUREE, 'path' => '/', 'secure' => $isHttps, 'httponly' => true, 'samesite' => 'Strict',]);
-session_start();
 // ============================================= // FONCTIONS // ============================================= 
 function e(string $valeur): string
 {

@@ -1,20 +1,8 @@
 <?php
 
 declare(strict_types=1);
-$isHttps = isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off';
 
 require_once dirname(__DIR__) . '/config/session.php';
-
-session_set_cookie_params([
-    'lifetime' => SESSION_DUREE,
-    'path' => '/',
-    'secure' => $isHttps,
-    'httponly' => true,
-    'samesite' => 'Lax',
-]);
-
-session_start();
-
 require_once dirname(__DIR__) . '/config/database.php';
 require_once dirname(__DIR__) . '/config/mail.php';
 
